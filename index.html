@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextStudio wireframe prototype</title>
+<meta name="claude:search" content="A clickable wireframe prototype of a service design studio website, drafted from Figma page-by-page wireframes. Grey low-fidelity boxes and placeholder copy across home, capabilities, case studies, journal, about, careers, job listing, contact, basic page and 404, with a mobile menu. Blue marks proof, green marks action.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: low-fidelity wireframe, faithful to the Figma page-by-page set
+   IDEA: the Figma frames themselves, made clickable
+   PICTURE: grey image blocks and placeholder lines; blue = proof, green = action, dashed = TBD
+   COLOUR and TYPE: white / warm grey bands, near-black ink, Inter
+   LAYOUT: 1200px content in full-width bands; stacks to one column under 760px */
+:root{color-scheme:light;--ink:#1d1d1b;--mut:#6f6f6a;--ln:#e6e6e1;--img:#d9d9d4;--band:#f4f3ef;--proof:#e3ecfb;--act:#dcf3df;--foot:#222220;--line:#dcdcd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1200px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,20px)}.grey{background:var(--band)}.green{background:var(--act)}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;max-width:760px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(24px,2.4vw,30px);line-height:1.15;margin:0 0 28px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 10px;font-weight:600;line-height:1.3}
+p{margin:0 0 14px;max-width:66ch}
+.mut{color:var(--mut)}.sm{font-size:13px}.eye{font-size:12px;color:var(--mut);margin-bottom:6px}
+.ln{height:10px;background:var(--ln);border-radius:3px;margin:9px 0}.ln.s{width:60%}.ln.m{width:80%}
+.img{background:var(--img);border-radius:4px;aspect-ratio:4/3}.img.wide{aspect-ratio:16/7}.img.sq{aspect-ratio:1}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:14px;font-weight:500}
+.btn.o{background:#fff;color:var(--ink)}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:99px;margin:0 6px 6px 0;background:#fff}
+.lk{font-size:14px;font-weight:500}.lk:hover,.nav a:hover{text-decoration:underline}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}.hd h2{margin:0}
+.g{display:grid;gap:24px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:8px;padding:22px;background:#fff}
+.proof{background:var(--proof);border-radius:8px;padding:24px}
+.big{font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1;letter-spacing:-.02em}.big sup{font-size:13px;font-weight:400;color:var(--mut)}
+.tbd{border:1.5px dashed #b9b9b2;border-radius:8px;padding:18px;color:var(--mut);font-size:13px}
+.cs h3{margin-top:12px}.cs:hover .img,.ar:hover .img{outline:3px solid var(--ink)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:28px;padding:0 max(5vw,20px);height:72px}
+.nav .logo{font-weight:700;margin-right:auto}.nav .links{display:flex;gap:26px;font-size:14px}.nav a.on{text-decoration:underline;text-underline-offset:6px}
+.mbtn{display:none;background:none;border:0;min-height:44px;font-size:14px}
+.menu{position:fixed;inset:0;background:#fff;z-index:40;padding:20px;display:none;flex-direction:column}.menu.open{display:flex}
+.menu nav a{display:block;font-size:24px;font-weight:600;padding:16px 0;border-bottom:1px solid var(--ln)}
+/* footer */
+footer{background:var(--foot);color:#fff;padding:56px max(5vw,20px) 28px;font-size:14px}
+footer .g{grid-template-columns:1.4fr repeat(3,1fr)}footer a{display:block;margin:4px 0}footer .eye{color:#9b9b95}
+footer .base{border-top:1px solid #444;margin-top:40px;padding-top:18px;color:#9b9b95;font-size:13px}
+/* cta */
+.cta .row{margin-top:8px}.who{display:flex;gap:10px;align-items:center;font-size:13px}.av{width:40px;height:40px;border-radius:50%;background:#fff;flex:none}.card .av,.proof .av,.grey .av{background:var(--img)}
+.share{position:relative;display:inline-block}.share>button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:13px}
+.share .pop{display:none;position:absolute;top:46px;left:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;z-index:5;white-space:nowrap;box-shadow:0 6px 20px #0001}
+.share.open .pop{display:block}.pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;font-size:14px;border-radius:6px}.pop button:hover{background:var(--band)}
+/* bits */
+.chips button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;margin:0 6px 8px 0}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.faq{border-top:1px solid var(--line)}.faq button{width:100%;display:flex;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 0;font-size:17px;font-weight:500;text-align:left;min-height:44px}
+.faq .a{display:none;padding:6px 0 18px}.faq .a.open{display:block}
+.side{position:sticky;top:96px;align-self:start;font-size:14px}.side button{display:block;background:none;border:0;padding:5px 0;text-align:left}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:18px}.crumb a{text-decoration:underline}
+.num{font-size:13px;color:var(--mut);display:block;margin-bottom:6px}
+.field{display:block;margin-bottom:18px}.field span{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.field input,.field textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #c9c9c3;border-radius:6px;background:#fff}
+.field textarea{min-height:140px;resize:vertical}:focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}
+ul.b{padding-left:18px;margin:0}ul.b li{margin:6px 0}
+.jump{position:fixed;left:16px;bottom:16px;z-index:30}.jump select{font:13px Inter,sans-serif;padding:10px 12px;border-radius:99px;border:1px solid var(--ink);background:#fff;min-height:40px;box-shadow:0 4px 16px #0002}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.logos div{height:56px;background:var(--ln);border-radius:4px;display:grid;place-items:center;font-size:13px}.logos .pr{background:var(--proof)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.nav .links,.nav>.btn{display:none}.mbtn{display:block}.g2,.g3,.g4,footer .g,.split{grid-template-columns:minmax(0,1fr)!important}.side{position:static}.nav{height:60px}.hd{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home">Context Studio</a>
+  <div class="links"><a href="#capabilities" data-s="cap">Capabilities</a><a href="#case-studies" data-s="cs">Case studies</a><a href="#journal-article" data-s="jn">Journal</a><a href="#about" data-s="ab">About</a></div>
+  <a class="btn" href="#contact">Start a conversation</a>
+  <button class="mbtn" id="mOpen" aria-expanded="false">☰ Menu</button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-label="Menu">
+  <div class="row" style="justify-content:space-between"><b>Context Studio</b><button class="mbtn" style="display:block" id="mClose">✕ Close</button></div>
+  <nav style="margin:24px 0"><a href="#capabilities">Capabilities</a><a href="#case-studies">Case studies</a><a href="#journal-article">Journal</a><a href="#about">About</a><a href="#careers">Careers</a></nav>
+  <a class="btn" href="#contact" style="justify-content:center">Start a conversation</a>
+  <p class="sm mut" style="margin-top:20px">[email]@contextstudio.ie<br>+353 [phone]<br>LinkedIn</p>
+</div>
+<main id="app"></main>
+<footer>
+  <div class="w">
+    <div class="g"><div><b>Context Studio</b><br><span class="mut" style="color:#bbb">Dublin, Ireland<br>Email · Phone</span><a href="#home">LinkedIn</a></div>
+    <div><div class="eye">EXPLORE</div><a href="#capabilities">Capabilities</a><a href="#case-studies">Case studies</a><a href="#journal-article">Journal</a></div>
+    <div><div class="eye">STUDIO</div><a href="#about">About</a><a href="#careers">Careers</a><a href="#contact">Start a conversation</a></div>
+    <div><div class="eye">LEGAL</div><a href="#privacy">Privacy policy</a><a href="#accessibility">Accessibility statement</a><a href="#cookies">Cookie settings</a></div></div>
+    <div class="base">© Context Studio Limited · Registered in Ireland · Company no. 639345</div>
+  </div>
+</footer>
+<div class="jump"><label class="sm" for="jump" style="position:absolute;left:-9999px">Jump to page</label><select id="jump"></select></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const caps=[['workshops','Workshops'],['insights','Insights & research'],['blueprints','Service blueprints'],['discovery','Discovery'],['embedded','Embedded team'],['programme','Programme partner'],['capability','Team capability']];
+const sectors=['Health','Charity','Local government','Culture','Commercial'];
+const L=(n=3)=>Array.from({length:n},(_,i)=>`<div class="ln ${i==n-1?'s':''}"></div>`).join('');
+const csCard=(i,res)=>`<a class="cs" href="#case-study"><div class="img"></div><div class="eye" style="margin-top:12px">CLIENT · ${sectors[i%5].toUpperCase()}</div><h3 style="margin-top:0">${res?'Hook title: the outcome, in one line':'Outcome headline: what changed, in one line'}</h3>${res?`<div class="sm" style="margin-bottom:8px">${i==0?'<b>200+ hours saved</b>':'Result'}</div>`:''}<span class="tag">${sectors[i%5]}</span><span class="tag">Research</span></a>`;
+const article=t=>`<a class="ar" href="#journal-article"><div class="img"></div><div class="eye" style="margin-top:12px">METHOD</div><h3>${t}</h3></a>`;
+const tags='<span class="tag">Size</span><span class="tag">Scope</span><span class="tag">Impact</span>';
+const person=(t='Research',x='')=>`<div><div class="img sq"></div><h3 style="margin:12px 0 0">Name</h3><div class="mut sm" style="margin-bottom:8px">Role</div><span class="tag">${t}</span>${x}</div>`;
+const share=`<div class="share"><button aria-expanded="false">↗ Share</button><div class="pop"><button data-copy>Copy link</button><button>Email</button><button>LinkedIn</button></div></div>`;
+const cta=(h,who='Named contact, role',extra='')=>`<section class="band green cta"><div class="w"><h2>${h}</h2><div class="row"><a class="btn" href="#contact">Start a conversation</a><div class="who"><span class="av"></span><div><b>${who}</b><br><span class="mut">email · phone</span></div></div>${extra}</div></div></section>`;
+const crumb=(a,b)=>`<div class="crumb"><a href="#${a[1]}">${a[0]}</a> / ${b}</div>`;
+const capTpl=id=>{const c=caps.find(x=>x[0]==id)||caps[0],n=c[1];return `
+<section class="band"><div class="w">${crumb(['Capabilities','capabilities'],n)}<h1>${n}</h1><p style="font-size:19px">"We go in and fix XYZ": one line on the problem this solves</p><div class="row" style="margin-top:24px"><a class="btn" href="#contact">Start a conversation</a>${share}</div></div></section>
+<section class="band grey"><div class="w g g3">${[['SIZE','e.g. 2 months, 40 people'],['SCOPE','e.g. one service, end to end'],['IMPACT','e.g. a shared plan and owners']].map(x=>`<div class="card"><div class="eye">${x[0]}</div><h3>${x[1]}</h3></div>`).join('')}</div></section>
+<section class="band"><div class="w g g2 split"><h2>When this is the right fit</h2><div>${L(4)}</div></div></section>
+<section class="band grey"><div class="w"><h2>How it runs</h2><div class="g g4">${[1,2,3,4].map(i=>`<div><span class="num">0${i}</span><h3>Stage ${i}</h3>${L(2)}</div>`).join('')}</div></div></section>
+<section class="band"><div class="w"><div class="hd"><h2>Where we've done this</h2><a class="lk" href="#case-studies">All case studies →</a></div><div class="g g3">${[0,1,2].map(i=>csCard(i)).join('')}</div></div></section>
+<section class="band grey"><div class="w"><h2>Who you'd work with</h2><div class="g g4">${[0,1,2,3].map(()=>person('Facilitation')).join('')}</div></div></section>
+<section class="band"><div class="w" style="max-width:820px"><h2>Questions buyers ask</h2><div class="faq">${['Can you work within our procurement framework?','How do you price this?','Do you work on site?'].map(q=>`<button aria-expanded="false">${q}<span>+</span></button><div class="a">${L(2)}</div>`).join('')}</div></div></section>
+${cta('Talk to us about '+n.toLowerCase())}`};
+const P={
+home:['Home',()=>`
+<section class="band"><div class="w"><h1>The promise in one clear sentence that names who we help</h1><div style="max-width:640px">${L(2)}</div><div class="row" style="margin:28px 0 40px"><a class="btn" href="#contact">Start a conversation</a><a class="btn o" href="#case-studies">See case studies</a></div>
+<div class="g g3">${[['200+','hours saved',1],['2,000','staff supported',2],['50k','service users reached',3]].map(s=>`<a class="proof" href="#case-study"><div class="big">${s[0]}<sup>${s[2]}</sup></div><div>${s[1]}</div><div class="sm mut">View case study →</div></a>`).join('')}</div></div></section>
+<section class="band"><div class="w"><div class="hd"><h2>Case studies</h2><a class="lk" href="#case-studies">All case studies →</a></div><div class="g g4">${[0,1,2,3].map(i=>csCard(i)).join('')}</div></div></section>
+<section class="band grey"><div class="w"><h2>Who we work with</h2><div class="logos">${'<div></div>'.repeat(5)}<div class="pr">IDI Award</div></div></div></section>
+<section class="band"><div class="w g g2 split"><h2 style="font-size:clamp(28px,3vw,36px)">We help you understand your customers</h2><div>${L(3)}<a class="lk" href="#capabilities">See our capabilities →</a></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><div class="hd"><h2>What we do</h2><a class="lk" href="#capabilities">All capabilities →</a></div><div class="g g3">${caps.slice(0,3).map(c=>`<a class="card" href="#cap-${c[0]}"><h3>${c[1]}</h3>${L(2)}<div style="margin-top:12px">${tags}</div></a>`).join('')}</div></div></section>
+<section class="band grey"><div class="w"><h2>How we work</h2><div class="g g3">${['one','two','three'].map(n=>`<div><span class="av" style="display:block;margin-bottom:12px"></span><h3>Principle ${n}</h3>${L(2)}</div>`).join('')}</div>
+<div class="card" style="margin-top:36px;padding:32px"><p style="font-size:22px;font-weight:500">“A client or service user on what changed for them.”</p><div class="who"><span class="av"></span>Name, role, organisation</div></div></div></section>
+<section class="band"><div class="w"><div class="hd"><h2>From the Journal</h2><a class="lk" href="#journal-article">All articles →</a></div><div class="g g3">${[0,1,2].map(()=>article('Article title on a method we use')).join('')}</div></div></section>
+${cta('Facing something similar?','John Lynch, Founder')}`],
+capabilities:['Capabilities index',()=>`
+<section class="band"><div class="w"><h1>What we can do for you</h1><div style="max-width:640px">${L(2)}</div></div></section>
+<section class="band grey"><div class="w"><div class="tbd" style="margin-bottom:24px">Capabilities list TBD: by time and scope</div><div class="g g3">${caps.map(c=>`<a class="card" href="#cap-${c[0]}"><h3>${c[1]}</h3><p class="mut">"We go in and fix XYZ"</p><div>${tags}</div><div class="lk" style="margin-top:12px">Explore ${c[1].toLowerCase()} →</div></a>`).join('')}</div></div></section>
+<section class="band"><div class="w"><div class="hd"><h2>Across our capabilities</h2><a class="lk" href="#case-studies">All case studies →</a></div><div class="g g3">${[0,1,2].map(i=>csCard(i)).join('')}</div></div></section>
+${cta('Not sure which fits?')}`],
+'case-studies':['Case studies index',()=>`
+<section class="band"><div class="w"><h1>Case studies</h1><div style="max-width:640px">${L(2)}</div></div></section>
+<section class="band grey" style="padding-block:40px"><div class="w"><div class="eye">Sector</div><div class="chips" data-f="sec"><button class="on">All</button>${sectors.map(s=>`<button>${s} <span class="mut">99</span></button>`).join('')}</div>
+<div class="eye" style="margin-top:12px">Capability</div><div class="chips" data-f="cap"><button class="on">All</button><button>Workshops</button><button>Insights & research</button><button>Blueprints</button><button>…</button></div>
+<p class="sm" id="count" style="margin:12px 0 0">Showing 12 case studies</p></div></section>
+<section class="band"><div class="w g g3" id="results">${Array.from({length:12},(_,i)=>csCard(i,1)).join('')}</div></section>
+${cta('Facing something similar?')}`],
+'case-study':['Case study',()=>`
+<section class="band"><div class="w">${crumb(['Case studies','case-studies'],'Health')}<h1>Hook title from the problem, solution or impact</h1><p class="mut">Client · what we did, for whom · 2024–25</p><div class="row" style="margin-bottom:28px"><div><span class="tag">Medical</span><span class="tag">Charity</span><span class="tag">+</span></div>${share}</div>
+<div class="img wide"></div><div class="g g3" style="margin-top:24px">${[['50k','Service users impacted'],['2,000','Org staff'],['18 mo','Project duration']].map(s=>`<div class="proof" style="text-align:center"><div class="big">${s[0]}</div><div class="sm">${s[1]}</div></div>`).join('')}</div></div></section>
+<section class="band" style="padding-top:0"><div class="w g split" style="grid-template-columns:220px minmax(0,1fr);gap:56px">
+<aside class="side"><div class="eye">ON THIS PAGE</div><button data-go="problem">Problem ↓</button><button data-go="solution">Solution ↓</button><button data-go="impact">Impact ↓</button>
+<div class="eye" style="margin-top:24px">CAPABILITIES USED</div><a class="lk" style="display:block;margin:4px 0" href="#cap-insights">Insights & research →</a><a class="lk" style="display:block;margin:4px 0" href="#cap-blueprints">Service blueprints →</a><a class="lk" style="display:block;margin:4px 0" href="#cap-workshops">Workshops →</a></aside>
+<div style="max-width:760px"><h2 id="problem">Problem</h2>${L(4)}<p style="font-size:20px;font-weight:500;margin:28px 0">"How we reframed the problem to find the right solution"</p>${L(3)}
+<h2 id="solution" style="margin-top:48px">Solution</h2>${L(4)}<div class="img wide" style="margin:24px 0"></div>${L(3)}
+<h2 id="impact" style="margin-top:48px">Impact</h2><div class="g g3">${[['200+','hours saved'],['2,000','staff'],['50k','service users']].map(s=>`<div class="proof"><div class="big" style="font-size:34px">${s[0]}</div><div class="sm">${s[1]}</div></div>`).join('')}</div><p class="sm mut" style="margin-top:10px">Source: client data, 2025</p>
+<div class="proof" style="margin-top:24px"><p style="font-size:20px;font-weight:500">“Testimonial from the client or a service user.”</p><div class="who"><span class="av"></span>Name, role, organisation</div></div></div></div></section>
+<section class="band grey"><div class="w"><h2>Who worked on this</h2><div class="g g4">${[0,1,2,3].map(()=>person()).join('')}</div></div></section>
+${cta('Want to know more about this work?','[Name], who led it',share)}
+<section class="band" style="padding-block:28px"><div class="w row" style="justify-content:space-between"><a class="lk" href="#case-studies">← All case studies</a><a class="lk" href="#case-study">Next case study →</a></div></section>`],
+'journal-article':['Journal article',()=>`
+<section class="band"><div class="w"><div class="tbd" style="margin-bottom:24px">Journal index not wireframed yet: Journal links land here</div>${crumb(['Journal','journal-article'],'Methods')}<h1>Article title that names the method plainly</h1><p style="font-size:19px">Standfirst: what you'll learn and why it matters, in two lines</p>
+<div class="row" style="justify-content:space-between;margin:24px 0"><div class="who"><span class="av" style="background:var(--img)"></span><div><b>Author name, role</b><br><span class="mut">Published 12 Mar 2026 · Updated 2 Apr 2026 · 6 min read</span></div></div>${share}</div><div class="img wide"></div></div></section>
+<section class="band" style="padding-top:0"><div class="w g split" style="grid-template-columns:minmax(0,1fr) 300px;gap:56px"><div style="max-width:720px">
+<h2>What it is</h2>${L(4)}<h2 style="margin-top:40px">When to use it</h2>${L(4)}<h2 style="margin-top:40px">How we run it</h2>${L(3)}<div class="img wide" style="margin-top:20px"></div><p class="sm mut" style="margin-top:8px">Figure caption describing the image</p>${L(3)}</div>
+<aside class="g" style="align-self:start;gap:16px"><a class="proof" href="#case-study"><div class="eye">SEE IT IN PRACTICE</div><h3>Case study hook title</h3><span class="lk">Read the case study →</span></a>
+<a class="card" href="#cap-blueprints" style="background:var(--act);border:0"><h3>We can do this for you</h3><span class="lk">Service blueprints →</span></a>
+<div class="card"><div class="eye">About the author</div><div class="who" style="margin:8px 0"><span class="av"></span><b>Author name, role</b></div>${L(2)}<a class="lk" href="#about">More from [name] →</a> · <span class="sm">LinkedIn</span></div></aside></div></section>
+<section class="band grey"><div class="w"><h2>More on this topic</h2><div class="g g3">${[0,1,2].map(()=>article('Related article title')).join('')}</div></div></section>
+${cta('Want help with this?')}`],
+about:['About',()=>`
+<section class="band"><div class="w"><h1 style="max-width:900px">We help public bodies, charities and companies make services work for the people who use them</h1><div style="max-width:640px">${L(3)}</div></div></section>
+<section class="band grey"><div class="w g g4">${[1,2,3,4].map(i=>`<div><span class="num">0${i}</span><h3>Principle ${i}</h3>${L(2)}</div>`).join('')}</div></section>
+<section class="band"><div class="w"><h2>The people you'd work with</h2><div class="g g4">${Array.from({length:8},()=>person('Research','<span class="tag">Facilitation</span><div><a class="lk" href="#case-studies">Their work →</a></div>')).join('')}</div></div></section>
+<section class="band grey"><div class="w"><h2>Who we work with</h2><div class="g g3" style="margin-bottom:28px">${['Public bodies','Local government','Health','Charities','Culture','Commercial'].map(s=>`<div class="card"><h3>${s}</h3><div class="ln s"></div></div>`).join('')}</div><h3>Procurement frameworks we're on</h3><div class="logos">${'<div></div>'.repeat(4)}</div></div></section>
+<section class="band"><div class="w"><h2>Recognition</h2><div class="faq">${[['IDI Award','2025'],['SDN Global Awards finalist','2024'],['John Lynch, IDI board','Role']].map(r=>`<div class="row proof" style="justify-content:space-between;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:18px 0"><b>${r[0]}</b><span class="mut">${r[1]}</span></div>`).join('')}<div class="row" style="justify-content:space-between;padding:18px 0"><b>Talks and podcasts</b><a class="lk" href="#journal-article">In the Journal →</a></div></div></div></section>
+<section class="band grey"><div class="w g g2 split" style="align-items:center"><div><h2>Working at Context</h2>${L(3)}<a class="btn o" href="#careers">See careers</a></div><div class="img"></div></div></section>
+${cta('Want to work with us?')}`],
+careers:['Careers',()=>`
+<section class="band"><div class="w g g2 split" style="align-items:center"><div><h1>What it's like to work here</h1>${L(3)}</div><div class="img"></div></div></section>
+<section class="band grey"><div class="w"><h2>Open roles</h2><a class="card row" href="#job" style="justify-content:space-between"><div><h3>Project & Practice Lead</h3><div class="sm mut">Permanent · Hybrid, Ireland-based · €70–80k · Closes [date]</div></div><span class="btn">Read the role</span></a></div></section>
+<section class="band"><div class="w g g3">${[['Interested?','What we look for, and how to get on our radar'],['Before an interview',"John's advice on applications and portfolios"],['Follow us on LinkedIn','A short chat, roles open or not']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="mut sm">${x[1]}</p></div>`).join('')}</div></section>
+<section class="band grey"><div class="w"><h2>What you get</h2><div>${["Hybrid, Ireland-based","22 days' leave + 2 studio days","Training budget","IDI membership","Salary range on every role"].map(t=>`<span class="tag" style="font-size:14px;padding:9px 14px">${t}</span>`).join('')}</div></div></section>
+<section class="band"><div class="w"><h2>Team stories</h2><div class="g g3">${[0,1,2].map(()=>`<a class="ar" href="#journal-article"><div class="img"></div><div class="eye" style="margin-top:12px">CAREERS & PRACTICE</div><h3>How I moved into service design</h3></a>`).join('')}</div></div></section>`],
+job:['Job listing',()=>`
+<section class="band"><div class="w">${crumb(['Careers','careers'],'Project & Practice Lead')}<h1>Project & Practice Lead</h1><div class="row" style="margin-bottom:20px">${['€70–80k','Permanent · full time','Hybrid · Ireland-based','Closes [date], 6pm'].map(t=>`<span class="tag" style="font-size:14px;padding:8px 14px">${t}</span>`).join('')}</div>
+<div class="row" style="margin-bottom:28px"><button class="btn" data-go="apply">Apply</button>${share}</div><p style="font-size:19px">A new senior role to lead client projects, grow our people and shape how the studio works. You'll work closely with the Director.</p></div></section>
+<section class="band grey"><div class="w g g2 split"><h2>The role</h2><p>You'll make sure our projects are delivered to a high standard, coach the team, and bring new methods into our practice. It's hands-on: you'll lead work as well as people.</p></div></section>
+<section class="band"><div class="w"><h2>What you'll do</h2><div class="g g3">${[['Projects',['Lead projects from start to delivery','Plan, resource and manage risk','Be the senior contact for clients']],['Practice',['Improve our methods and standards','Champion research, co-design and facilitation','Try new approaches, responsibly']],['People',['Mentor designers and researchers','Lead development conversations','Help hire and onboard']]].map(c=>`<div class="card"><h3>${c[0]}</h3><ul class="b">${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+<section class="band grey"><div class="w"><h2>What we're looking for</h2><div class="g g2"><div class="card"><h3>Essential</h3><ul class="b">${['10+ years in service design, design research or strategic design, with a strong co-design focus','Leading multidisciplinary teams and complex projects','Strong project and stakeholder management','Facilitation, communication and storytelling','Mentoring and developing others'].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h3>Nice to have</h3><ul class="b">${['Building or scaling a design practice','Government design standards','Public sector, health, education or civic work','Tenders and business development'].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+<div class="card" style="margin-top:24px;background:var(--act);border:0"><h3>Don't tick every box? Apply anyway.</h3><p style="margin:0">If you think you could do this role well, we'd like to hear from you.</p></div></div></section>
+<section class="band"><div class="w"><h2>What we offer</h2>${["€70–80k, depending on experience","Hybrid, Ireland-based","22 days' leave + 2 studio days","Training budget","IDI membership","Work in the public good"].map(t=>`<span class="tag" style="font-size:14px;padding:9px 14px">${t}</span>`).join('')}</div></section>
+<section class="band green" id="apply"><div class="w"><h2>How to apply</h2><div class="g g3">${['Send your CV and a short cover letter on why this role, and why us','Apply using the link in this listing','Everyone who applies gets a reply'].map((t,i)=>`<div><span class="num">${i+1}</span><p>${t}</p></div>`).join('')}</div><p style="margin-top:12px">Applications close [date] at 6pm (Dublin).</p><button class="btn" data-toast="Apply link goes to the application form (not built in this prototype)">Apply</button></div></section>
+<section class="band grey"><div class="w g g2 split"><p style="font-size:19px">An award-winning Irish service design studio, working with public bodies, health organisations and mission-driven teams since 2018.</p><div><a class="lk" href="#about">About us →</a></div></div></section>`],
+contact:['Contact',()=>`
+<section class="band"><div class="w"><h1>Start a conversation</h1><p style="font-size:19px">Tell us what you're working on. A real person reads every message.</p></div></section>
+<section class="band grey"><div class="w"><form id="form" class="card" style="max-width:760px;padding:32px">
+<div class="field"><span>What's it about?</span><div class="chips" data-f="type"><button type="button" class="on">A project</button><button type="button">A partnership</button><button type="button">Speaking or training</button><button type="button">Something else</button></div></div>
+<div class="g g2" style="gap:16px"><label class="field"><span>Name</span><input id="fn" required autocomplete="name"></label><label class="field"><span>Email</span><input id="fe" type="email" required autocomplete="email"></label></div>
+<label class="field"><span>Organisation (optional)</span><input id="fo" autocomplete="organization"></label>
+<label class="field"><span>What are you working on?</span><textarea id="fw" placeholder="A few lines is plenty: the problem, who it affects, rough timing."></textarea></label>
+<label class="row sm" style="gap:10px;margin-bottom:22px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" required style="width:20px;height:20px;flex:none;margin:0"> I agree to Context Studio using these details to reply to me. <a href="#privacy" style="text-decoration:underline">Privacy policy</a></label>
+<button class="btn" type="submit">Send message</button><p class="sm mut" style="margin-top:12px">Prototype: nothing is sent.</p></form></div></section>
+<section class="band"><div class="w"><h2>Not a project?</h2><div class="g g3"><a class="card" href="#careers"><h3>Looking for a job?</h3><span class="lk">Careers →</span></a><a class="card" href="#case-studies"><h3>Want to see our work first?</h3><span class="lk">Browse case studies →</span></a><div class="card"><h3>Find us</h3><p class="mut sm">Dublin, Ireland · [address]</p></div></div></div></section>`],
+sent:['Contact: sent',()=>`
+<section class="band"><div class="w"><h1>Thanks, we've got it.</h1><p style="font-size:19px">John will reply within [2] working days.</p>
+<div class="g g3" style="margin:32px 0">${['We read every message','John replies, usually with a question or two',"If it's a fit, a 30-minute call"].map((t,i)=>`<div class="card"><span class="num">${i+1}</span><h3>${t}</h3></div>`).join('')}</div><a class="btn o" href="#case-studies">Browse case studies</a></div></section>`],
+accessibility:['Basic page (accessibility)',()=>basic('Accessibility statement',['How accessible this site is',"What we're fixing",'Tell us about a problem'])],
+privacy:['Basic page (privacy)',()=>basic('Privacy policy',['What we collect','How we use it','Your rights'])],
+cookies:['Basic page (cookies)',()=>basic('Cookie settings',['What cookies we use','Change your settings','Questions'])],
+'not-found':['404',()=>`
+<section class="band"><div class="w"><h1>We can't find that page</h1><p style="font-size:19px">It may have moved when we rebuilt the site. Try one of these:</p>
+<div class="g g4" style="margin-top:28px">${[['Capabilities','How we can work with you','capabilities'],['Case studies','What changed for our clients','case-studies'],['Journal','Methods and long reads','journal-article'],['Start a conversation',"Tell us what you're working on",'contact']].map(x=>`<a class="card" href="#${x[2]}"><h3>${x[0]}</h3><p class="mut sm" style="margin:0">${x[1]}</p></a>`).join('')}</div></div></section>`]
+};
+function basic(t,secs){return `<section class="band"><div class="w" style="max-width:760px"><h1>${t}</h1><p class="mut">Last updated [date]</p>
+<div class="card" style="margin:28px 0 40px"><div class="eye">On this page</div>${secs.map((s,i)=>`<button class="lk" style="display:block;background:none;border:0;padding:6px 0" data-go="s${i}">${s}</button>`).join('')}</div>
+${secs.map((s,i)=>`<h2 id="s${i}" style="margin-top:40px">${s}</h2>${L(5)}`).join('')}<div style="margin-top:40px"><a class="btn" href="#contact">Start a conversation</a></div></div></section>`}
+caps.forEach(c=>P['cap-'+c[0]]=['Capability: '+c[1],()=>capTpl(c[0])]);
+const sect={capabilities:'cap',case:'cs',journal:'jn',about:'ab'};
+$('#jump').innerHTML='<option value="">Jump to page…</option>'+Object.entries(P).filter(([k])=>!k.startsWith('cap-')||k=='cap-workshops').map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+function render(){
+  const k=location.hash.slice(1)||'home',p=P[k]||P['not-found'];
+  $('#app').innerHTML=p[1]();document.title=p[0]+' · ContextStudio prototype';
+  const s=k.startsWith('cap')?'cap':k.startsWith('case')?'cs':k.startsWith('journal')?'jn':k=='about'?'ab':'';
+  document.querySelectorAll('.nav .links a').forEach(a=>a.classList.toggle('on',a.dataset.s==s));
+  closeMenu();window.scrollTo(0,0);$('#jump').value=P[k]?k:'';
+}
+const menu=$('#menu');function closeMenu(){menu.classList.remove('open');$('#mOpen').setAttribute('aria-expanded','false')}
+$('#mOpen').onclick=()=>{menu.classList.add('open');$('#mOpen').setAttribute('aria-expanded','true');$('#mClose').focus()};
+$('#mClose').onclick=closeMenu;
+$('#jump').onchange=e=>{if(e.target.value)location.hash=e.target.value};
+function toast(t){let d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;right:16px;bottom:16px;background:#1d1d1b;color:#fff;padding:12px 16px;border-radius:8px;font-size:14px;z-index:50;max-width:320px';document.body.append(d);setTimeout(()=>d.remove(),2600)}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const sh=t.closest('.share');document.querySelectorAll('.share.open').forEach(x=>{if(x!=sh)x.classList.remove('open')});
+  if(sh&&t.closest('.share>button')){sh.classList.toggle('open');t.setAttribute('aria-expanded',sh.classList.contains('open'))}
+  if(t.closest('.pop button')){sh.classList.remove('open');if(t.hasAttribute('data-copy')){try{navigator.clipboard.writeText(location.href).catch(()=>{})}catch(_){}toast('Link copied')}else toast('Share via '+t.textContent+' (tracked)')}
+  const f=t.closest('.faq>button');if(f){const a=f.nextElementSibling,o=a.classList.toggle('open');f.setAttribute('aria-expanded',o);f.lastChild.textContent=o?'–':'+'}
+  const g=t.closest('[data-go]');if(g)document.getElementById(g.dataset.go)?.scrollIntoView({behavior:'smooth'});
+  const c=t.closest('.chips button');if(c){const grp=c.parentElement;grp.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==c));
+    if(grp.dataset.f=='sec'){const lab=c.firstChild.textContent.trim(),cards=document.querySelectorAll('#results .cs');let n=0;cards.forEach(x=>{const ok=lab=='All'||x.querySelector('.tag').textContent==lab;x.style.display=ok?'':'none';n+=ok});$('#count').textContent=`Showing ${n} case stud${n==1?'y':'ies'}`}}
+  const ts=t.closest('[data-toast]');if(ts)toast(ts.dataset.toast);
+});
+document.addEventListener('submit',e=>{e.preventDefault();location.hash='sent'});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeMenu()});
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>

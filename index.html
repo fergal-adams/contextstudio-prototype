@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ContextStudio wireframe prototype</title>
-<meta name="claude:search" content="A clickable wireframe prototype of a service design studio website, drafted from Figma page-by-page wireframes. Grey low-fidelity boxes and placeholder copy across home, capabilities, case studies, journal, about, careers, job listing, contact, basic page and 404, with a mobile menu. Blue marks proof, green marks action.">
+<meta name="claude:search" content="A clickable wireframe prototype of a service design studio website, drafted from Figma page-by-page wireframes. Grey low-fidelity boxes and placeholder copy across home, capabilities, case studies, journal, about, careers, job listing, contact, basic page and 404, with a mobile menu. Blue marks proof, green marks action. Reviewers can pin comments onto any page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -63,7 +63,7 @@ footer .base{border-top:1px solid #444;margin-top:40px;padding-top:18px;color:#9
 .field input,.field textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid #c9c9c3;border-radius:6px;background:#fff}
 .field textarea{min-height:140px;resize:vertical}:focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}
 ul.b{padding-left:18px;margin:0}ul.b li{margin:6px 0}
-.jump{position:fixed;left:16px;bottom:16px;z-index:30}.jump select{font:13px Inter,sans-serif;padding:10px 12px;border-radius:99px;border:1px solid var(--ink);background:#fff;min-height:40px;box-shadow:0 4px 16px #0002}
+.jump{position:fixed;left:16px;bottom:84px;z-index:30}.jump select{font:13px Inter,sans-serif;padding:10px 12px;border-radius:99px;border:1px solid var(--ink);background:#fff;min-height:40px;box-shadow:0 4px 16px #0002}
 .logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.logos div{height:56px;background:var(--ln);border-radius:4px;display:grid;place-items:center;font-size:13px}.logos .pr{background:var(--proof)}
 @media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.nav .links,.nav>.btn{display:none}.mbtn{display:block}.g2,.g3,.g4,footer .g,.split{grid-template-columns:minmax(0,1fr)!important}.side{position:static}.nav{height:60px}.hd{flex-direction:column}}
@@ -240,5 +240,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeMenu()});
 addEventListener('hashchange',render);render();
 }
 </script>
+<!-- Snaglist comment pins: stored on snaglist.fergalsnag.workers.dev, no GitHub sync. Copy of snaglist-prototype/public/snaglist.js with data-hash-routes. -->
+<script src="snaglist.js" data-project="pk_5b22c25bf1f1f7919a85c4fd" data-api="https://snaglist.fergalsnag.workers.dev" data-hash-routes defer></script>
 </body>
 </html>
